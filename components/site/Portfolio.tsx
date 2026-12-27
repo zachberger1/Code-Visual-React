@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Plus, Lock, Hammer } from "lucide-react";
+import { ArrowUpRight, Plus, Lock, Hammer, EyeOff } from "lucide-react";
 import Reveal from "./Reveal";
 import SpotlightCard from "./SpotlightCard";
 import { projects, type Project } from "@/data/site";
@@ -69,10 +69,16 @@ export default function Portfolio() {
               Recent <span className="text-gradient">work</span>
             </h2>
             <p className="mt-5 text-lg text-blue-100/65">A few of the projects we&apos;ve designed, built and launched. Click any one to see it live.</p>
-            <p className="mt-4 inline-flex items-center gap-2 rounded-xl border border-amber-300/30 bg-amber-400/10 px-4 py-2.5 text-sm font-medium text-amber-200">
-              <Lock className="h-4 w-4 shrink-0" />
-              These websites are private and should not be shared.
-            </p>
+            <div className="mt-4 flex flex-col items-start gap-2.5">
+              <p className="inline-flex items-center gap-2 rounded-xl border border-amber-300/30 bg-amber-400/10 px-4 py-2.5 text-sm font-medium text-amber-200">
+                <Lock className="h-4 w-4 shrink-0" />
+                These websites are private and should not be shared.
+              </p>
+              <p className="inline-flex items-center gap-2 rounded-xl border border-sky-300/30 bg-sky-400/10 px-4 py-2.5 text-sm font-medium text-sky-200">
+                <Hammer className="h-4 w-4 shrink-0" />
+                Some of these websites are still under development.
+              </p>
+            </div>
           </Reveal>
 
           {/* Filters only appear once projects span more than one category */}
@@ -124,6 +130,11 @@ export default function Portfolio() {
                       <span className="text-xs font-medium uppercase tracking-widest text-sky-300/80">{p.category}</span>
                       <h3 className="mt-1 font-display text-xl font-semibold text-white">{p.title}</h3>
                       {p.description && <p className="mt-2 text-sm leading-relaxed text-blue-100/60">{p.description}</p>}
+                      {p.infoHidden && (
+                        <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-sky-300/25 bg-sky-400/10 px-3 py-1 text-xs font-medium text-sky-200">
+                          <EyeOff className="h-3.5 w-3.5 shrink-0" /> Private information has been hidden
+                        </p>
+                      )}
                       <ul className="mt-4 flex flex-wrap gap-2">
                         {p.tags.map((t) => (
                           <li key={t} className="rounded-full border border-blue-300/15 px-2.5 py-0.5 text-xs text-blue-100/70">

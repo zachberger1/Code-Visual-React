@@ -27,6 +27,8 @@ export type Project = {
   accent: [string, string];
   /** Set to true to show an "Under development" badge on the card */
   underDevelopment?: boolean;
+  /** Set to true to show a "Private information has been hidden" tag on the card */
+  infoHidden?: boolean;
 };
 
 // Your portfolio. Fill in each `description` (one or two sentences), and adjust tags if you like.
@@ -68,9 +70,21 @@ export const projects: Project[] = [
     url: "https://art-by-dovid-q.vercel.app",
     image: "/portfolio/art-by-dovid-q.png",
     underDevelopment: false,
+    infoHidden: true,
     category: "Website",
     tags: ["HTML", "CSS"],
     accent: ["#60a5fa", "#6366f1"],
+  },
+  {
+    title: "Mattis Cohen Art",
+    description: "", // TODO: add a short description
+    url: "https://mattis-cohen-art-react-hilc.vercel.app",
+    image: "/portfolio/mattis-cohen-art.png",
+    underDevelopment: false,
+    infoHidden: true,
+    category: "Website",
+    tags: ["Next.js", "TypeScript"],
+    accent: ["#38bdf8", "#4f46e5"],
   },
 ];
 
